@@ -1,0 +1,45 @@
+{
+  "name": "binarysolutions/test-data-blueprints",
+  "description": "Laravel package for reusable scenario-based test datasets beyond factories and seeders.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Martijn de Jong",
+      "company": "Binary Solutions"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "illuminate/support": "^10.0|^11.0|^12.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^8.0|^9.0|^10.0",
+    "phpunit/phpunit": "^10.0|^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BinarySolutions\\\\TestDataBlueprints\\\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "BinarySolutions\\\\TestDataBlueprints\\\\Tests\\\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "BinarySolutions\\\\TestDataBlueprints\\\\TestDataBlueprintsServiceProvider"
+      ],
+      "aliases": {
+        "Blueprints": "BinarySolutions\\\\TestDataBlueprints\\\\Facades\\\\Blueprints"
+      }
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "scripts": {
+    "test": "vendor/bin/phpunit"
+  }
+}
