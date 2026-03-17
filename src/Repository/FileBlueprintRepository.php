@@ -29,7 +29,6 @@ final class FileBlueprintRepository implements BlueprintRepository
         foreach ($this->paths as $path) {
             foreach ($this->patterns as $pattern) {
                 $glob = rtrim($path, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $pattern;
-
                 foreach ((array) glob($glob) as $file) {
                     $loaded = require $file;
 
@@ -55,12 +54,10 @@ final class FileBlueprintRepository implements BlueprintRepository
     public function get(string $name): Blueprint
     {
         $all = $this->all();
-
         if (! isset($all[$name])) {
             $available = implode(', ', array_keys($all));
             throw new InvalidArgumentException("Unknown blueprint '{$name}'. Available: {$available}");
         }
-
         return $all[$name];
     }
 }

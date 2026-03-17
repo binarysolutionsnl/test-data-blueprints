@@ -9,10 +9,7 @@ use InvalidArgumentException;
 
 final class StepCreateFactory implements Step
 {
-    /**
-     * @param object|callable $factory
-     * @param array<string,mixed> $state
-     */
+    /** @param object|callable $factory @param array<string,mixed> $state */
     public function __construct(
         private readonly object|callable $factory,
         private readonly string $as,
@@ -25,18 +22,15 @@ final class StepCreateFactory implements Step
     {
         $factory = $this->factory;
 
-        // Resolve 'for' and state values (supports '@ref' tokens)
         $for = RefResolver::resolve($this->for, $result);
         $state = RefResolver::resolve($this->state, $result);
 
-        // Allow closure factories for custom create logic
         if (is_callable($factory)) {
             $created = $factory($ctx, $result, $state, $for, $this->count);
             $result->put($this->as, $created);
             return;
         }
 
-        // Duck-type Laravel factory API
         if ($this->count !== null && method_exists($factory, 'count')) {
             $factory = $factory->count($this->count);
         }
@@ -53,9 +47,7 @@ final class StepCreateFactory implements Step
             throw new InvalidArgumentException("Factory must have a create() method or be a callable.");
         }
 
-        // Laravel factories accept array override on create()
         $created = $factory->create(is_array($state) ? $state : []);
-
         $result->put($this->as, $created);
     }
 }

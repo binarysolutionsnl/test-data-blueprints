@@ -9,7 +9,6 @@ final class BlueprintResult
     /** @var array<string,mixed> */
     private array $refs = [];
 
-    /** @param array<string,mixed> $refs */
     public static function from(array $refs = []): self
     {
         $self = new self();
@@ -22,6 +21,11 @@ final class BlueprintResult
     public function put(string $key, mixed $value): void
     {
         $this->refs[$key] = $value;
+    }
+
+    public function has(string $key): bool
+    {
+        return array_key_exists($key, $this->refs);
     }
 
     public function get(string $key): mixed
@@ -37,5 +41,15 @@ final class BlueprintResult
     public function all(): array
     {
         return $this->refs;
+    }
+
+    public function merge(BlueprintResult $other, bool $overwrite = false): void
+    {
+        foreach ($other->all() as $k => $v) {
+            if (! $overwrite && $this->has($k)) {
+                continue;
+            }
+            $this->put($k, $v);
+        }
     }
 }

@@ -3,9 +3,11 @@
 namespace BinarySolutions\TestDataBlueprints;
 
 use BinarySolutions\TestDataBlueprints\Console\ListBlueprintsCommand;
+use BinarySolutions\TestDataBlueprints\Console\MakeBlueprintCommand;
 use BinarySolutions\TestDataBlueprints\Console\RunBlueprintCommand;
 use BinarySolutions\TestDataBlueprints\Contracts\BlueprintRepository;
 use BinarySolutions\TestDataBlueprints\Repository\FileBlueprintRepository;
+use BinarySolutions\TestDataBlueprints\Snapshots\SnapshotManager;
 use Illuminate\Support\ServiceProvider;
 
 final class TestDataBlueprintsServiceProvider extends ServiceProvider
@@ -26,6 +28,10 @@ final class TestDataBlueprintsServiceProvider extends ServiceProvider
             return new BlueprintEngine($app->make(BlueprintRepository::class));
         });
 
+        $this->app->singleton(SnapshotManager::class, function ($app) {
+            return new SnapshotManager($app->make(BlueprintEngine::class));
+        });
+
         $this->app->alias(BlueprintEngine::class, 'test-data-blueprints.engine');
     }
 
@@ -39,6 +45,7 @@ final class TestDataBlueprintsServiceProvider extends ServiceProvider
             $this->commands([
                 ListBlueprintsCommand::class,
                 RunBlueprintCommand::class,
+                MakeBlueprintCommand::class,
             ]);
         }
     }

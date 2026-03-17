@@ -18,7 +18,6 @@ final class ListBlueprintsCommand extends Command
         }
 
         $this->table(['Name', 'Class'], $rows);
-
         return self::SUCCESS;
     }
 }

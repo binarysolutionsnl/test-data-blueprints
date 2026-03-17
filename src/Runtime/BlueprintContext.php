@@ -6,9 +6,7 @@ use Illuminate\Contracts\Container\Container;
 
 final class BlueprintContext
 {
-    /**
-     * @param array<string,mixed> $params user-supplied scenario params
-     */
+    /** @param array<string,mixed> $params */
     public function __construct(
         public readonly Container $container,
         public readonly array $params = [],

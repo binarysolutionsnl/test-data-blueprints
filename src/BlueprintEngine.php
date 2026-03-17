@@ -9,13 +9,9 @@ use Illuminate\Contracts\Container\Container;
 
 final class BlueprintEngine
 {
-    public function __construct(
-        private readonly BlueprintRepository $repository
-    ) {}
+    public function __construct(private readonly BlueprintRepository $repository) {}
 
-    /**
-     * @param array<string,mixed> $params
-     */
+    /** @param array<string,mixed> $params */
     public function run(Container $container, string $blueprintName, array $params = []): BlueprintResult
     {
         $bp = $this->repository->get($blueprintName);

@@ -9,9 +9,7 @@ abstract class TestCase extends Orchestra
 {
     protected function getPackageProviders($app): array
     {
-        return [
-            TestDataBlueprintsServiceProvider::class,
-        ];
+        return [TestDataBlueprintsServiceProvider::class];
     }
 
     protected function defineEnvironment($app): void
