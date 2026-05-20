@@ -14,7 +14,14 @@ abstract class TestCase extends Orchestra
 
     protected function defineEnvironment($app): void
     {
-        $app['config']->set('test-data-blueprints.paths', [__DIR__ . '/../blueprints']);
+        // Point to the package's own bundled blueprints for self-tests.
+        // In a real application this would be base_path('database/blueprints').
+        $app['config']->set('test-data-blueprints.paths', [
+            dirname(__DIR__) . '/blueprints',
+        ]);
         $app['config']->set('test-data-blueprints.patterns', ['*.php']);
+
+        // Run in testing environment so commands are registered
+        $app['env'] = 'testing';
     }
 }

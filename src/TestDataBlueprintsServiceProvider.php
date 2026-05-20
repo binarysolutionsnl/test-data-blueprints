@@ -42,11 +42,16 @@ final class TestDataBlueprintsServiceProvider extends ServiceProvider
         ], 'test-data-blueprints-config');
 
         if ($this->app->runningInConsole()) {
-            $this->commands([
-                ListBlueprintsCommand::class,
-                RunBlueprintCommand::class,
-                MakeBlueprintCommand::class,
-            ]);
+            // Guard commands so they are never accidentally available in production.
+            // The package is intended as a --dev dependency and should not be
+            // installed in production; this is a belt-and-braces safeguard.
+            if ($this->app->environment('local', 'testing') || $this->app->runningUnitTests()) {
+                $this->commands([
+                    ListBlueprintsCommand::class,
+                    RunBlueprintCommand::class,
+                    MakeBlueprintCommand::class,
+                ]);
+            }
         }
     }
 }

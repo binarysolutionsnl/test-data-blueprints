@@ -7,7 +7,8 @@ use BinarySolutions\TestDataBlueprints\Runtime\BlueprintResult;
 
 final class StepCallback implements Step
 {
-    public function __construct(private readonly callable $fn, private readonly ?string $as = null) {}
+    /** @param callable $fn */
+    public function __construct(private readonly mixed $fn, private readonly ?string $as = null) {}
 
     public function execute(BlueprintContext $ctx, BlueprintResult $result): void
     {

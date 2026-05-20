@@ -6,7 +6,7 @@
   "authors": [
     {
       "name": "Martijn de Jong",
-      "company": "Binary Solutions"
+      "homepage": "https://github.com/binarysolutions"
     }
   ],
   "require": {
@@ -37,7 +37,7 @@
       }
     }
   },
-  "minimum-stability": "dev",
+  "minimum-stability": "stable",
   "prefer-stable": true,
   "scripts": {
     "test": "vendor/bin/phpunit"
